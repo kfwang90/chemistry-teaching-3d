@@ -7,11 +7,11 @@ crystal structures in 3D. No backend, no API calls, no TypeScript.
 
 ```bash
 npm install
-npm run dev       # Vite dev server, http://localhost:5173
+npm run dev       # http://localhost:5173/chemistry3d/
 npm run lint      # oxlint (JS/JSX only)
 npm run test      # node:test, pagination utility only
 npm run build     # vite build -> dist/
-npm run preview   # serve dist/
+npm run preview   # http://localhost:4173/chemistry3d/
 ```
 
 - Node `^20.19.0 || >=22.12.0` (required by Vite 8).
@@ -20,8 +20,17 @@ npm run preview   # serve dist/
 - `npm run lint` reports ~7 pre-existing warnings, 0 errors (unused `camera` /
   `useEffect` in `*Visualization.jsx`). New warnings are worth avoiding.
 - `npm run build` warns about a >500 kB chunk (three.js bundle). That is expected.
-- Dev/preview serve SPA history fallback; deploying `dist/` to a static host needs
-  a rewrite to `index.html` because routing is `BrowserRouter`.
+## Deployment
+
+- Production URL: `https://www.01040610.xyz/chemistry3d/` (same Pages artifact as
+  `https://kfwang90.github.io/chemistry3d/`).
+- `vite.config.js` must keep `base: '/chemistry3d/'`; routing uses `HashRouter`
+  (`/chemistry3d/#/nacl`) because GitHub Pages has no SPA history fallback.
+  Changing either breaks the deployed app while dev may still work.
+- Publish by building, copying `dist/` into the blog repo
+  `E:\workspace\vs_projects\kfwang90.github.io\source\chemistry3d\` (Hexo copies
+  it through `skip_render: 'chemistry3d/**'`), then pushing that repo's `main`
+  branch; its Actions workflow runs `hexo generate` and deploys Pages.
 
 ## Styling: Tailwind v4 setup, do not regress it
 
