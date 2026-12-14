@@ -1,0 +1,35 @@
+html, body, #root, .app {
+  width: 100%;
+  min-height: 100%;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+canvas {
+  display: block;
+}
+
+/* 选择文本时的样式 */
+::selection {
+  background: rgba(78, 205, 196, 0.3);
+  color: #fff;
+}
+
+/* 焦点样式 */
+*:focus-visible {
+  outline: 2px solid #4ecdc4;
+  outline-offset: 2px;
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
